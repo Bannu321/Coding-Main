@@ -1,0 +1,14 @@
+.monaco-workbench .part.editor>.content .editor-group-container>.title .tabs-container>.tab>.tab-border-top-container, .monaco-workbench .part.editor>.content .editor-group-container>.title .tabs-container>.tab>.tab-border-bottom-container {
+    display: none;
+    height: 10px;
+    /* z-index: 10; */
+    background-size: 150% auto;
+    background-image: linear-gradient(to right, #11998f, #d13adb, #10a8ed, #11998f);
+    animation: borderTabActive 4s ease-out infinite;
+  }
+
+@keyframes borderTabActive {
+  to{
+    background-position: -200%;
+  }
+}

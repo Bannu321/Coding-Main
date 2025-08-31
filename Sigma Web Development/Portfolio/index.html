@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Jaswanth - Portfolio</title>
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Enable dark mode via class strategy
+    tailwind.config = { darkMode: 'class' };
+    // Persisted theme
+    const savedTheme = localStorage.getItem('theme');
+    if (savedTheme === 'dark') document.documentElement.classList.add('dark');
+  </script>
+
+  <!-- Inter font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+
+    /* Slider switch animation */
+    #theme-toggle:checked + div .dot {
+      transform: translateX(1.5rem);
+    }
+
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-700 dark:bg-slate-900 dark:text-slate-200">
+  <!-- Header -->
+  <header class="bg-white/80 dark:bg-slate-800/60 backdrop-blur-lg fixed top-0 left-0 right-0 z-50 shadow-sm">
+    <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+      <a href="#" class="text-2xl font-bold text-slate-900 dark:text-white">Talluri Jaswanth</a>
+
+      <nav class="hidden md:flex items-center space-x-8">
+        <a href="#about" class="text-slate-600 hover:text-blue-600 dark:text-slate-300 dark:hover:text-blue-400 font-medium">About</a>
+        <a href="#projects" class="text-slate-600 hover:text-blue-600 dark:text-slate-300 dark:hover:text-blue-400 font-medium">Projects</a>
+        <a href="#certificates" class="text-slate-600 hover:text-blue-600 dark:text-slate-300 dark:hover:text-blue-400 font-medium">Certificates</a>
+        <a href="#contact" class="text-slate-600 hover:text-blue-600 dark:text-slate-300 dark:hover:text-blue-400 font-medium">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <!-- Theme toggle -->
+        <!-- <button id="theme-toggle" class="rounded-xl px-3 py-2 text-sm font-semibold bg-slate-900 text-white dark:bg-slate-200 dark:text-slate-900 hover:opacity-90 transition">
+          Toggle Theme
+        </button> -->
+
+        <label class="flex items-center cursor-pointer">
+          <input type="checkbox" id="theme-toggle" class="sr-only">
+          <div class="w-12 h-6 bg-slate-300 dark:bg-slate-700 rounded-full p-1 flex items-center transition-colors duration-300">
+            <div class="dot bg-white w-4 h-4 rounded-full shadow-md transform transition-transform duration-300"></div>
+          </div>
+          <span id="Theme-text" class="ml-3 text-sm font-semibold text-slate-900 dark:text-slate-200"></span>
+        </label>
+
+        <button id="mobile-menu-button" class="md:hidden p-2 rounded hover:bg-slate-100 dark:hover:bg-slate-700">
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden px-6 pb-4">
+      <a href="#about" class="block py-2 text-slate-600 hover:text-blue-600 dark:text-slate-300 dark:hover:text-blue-400 font-medium">About</a>
+      <a href="#projects" class="block py-2 text-slate-600 hover:text-blue-600 dark:text-slate-300 dark:hover:text-blue-400 font-medium">Projects</a>
+      <a href="#certificates" class="block py-2 text-slate-600 hover:text-blue-600 dark:text-slate-300 dark:hover:text-blue-400 font-medium">Certificates</a>
+      <a href="#contact" class="block py-2 text-slate-600 hover:text-blue-600 dark:text-slate-300 dark:hover:text-blue-400 font-medium">Contact</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section id="home" class="pt-32 pb-20 bg-white dark:bg-slate-800">
+      <div class="container mx-auto px-6 text-center">
+        <div class="w-32 h-32 mx-auto rounded-full overflow-hidden shadow-2xl mb-6 ring-4 ring-slate-100 dark:ring-slate-700">
+          <img src="assets/MePic.jpg" alt="Your Photo" class="w-full h-full object-cover">
+        </div>
+        <h1 class="text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-white mb-3">Jaswanth</h1>
+        <p class="text-lg text-slate-600 dark:text-slate-300 mb-8 max-w-2xl mx-auto">
+          2nd Year M.Tech Integrated Student | Aspiring Full-Stack Developer | Tech Enthusiast
+        </p>
+        <div class="flex justify-center items-center gap-4">
+          <a href="#" class="inline-block px-6 py-3 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold transition">Download Resume</a>
+          <a href="https://www.linkedin.com/in/jaswanth-talluri-029508337/" target="_blank" rel="noopener noreferrer" class="p-3 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 transition" aria-label="LinkedIn">
+            <!-- LinkedIn icon -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+          <a href="https://github.com/Bannu321" target="_blank" rel="noopener noreferrer" class="p-3 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700 transition" aria-label="GitHub">
+            <!-- GitHub icon -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="py-20">
+      <div class="container mx-auto px-6">
+        <h2 class="text-3xl font-bold text-slate-800 dark:text-white mb-2 text-center">About Me</h2>
+        <div class="max-w-4xl mx-auto flex flex-col md:flex-row items-center gap-12">
+          <div class="md:w-2/3 text-center md:text-left">
+            <p class="mb-4">I am a passionate and dedicated Integrated M.Tech student with a strong foundation in computer science fundamentals. I love solving complex problems and building things for the web.</p>
+            <p class="mb-6">Currently, I’m exploring full-stack web development. My goal is to build useful products and contribute to impactful projects.</p>
+          </div>
+          <div class="md:w-1/3">
+            <h3 class="text-xl font-semibold text-slate-800 dark:text-slate-100 mb-4 text-center md:text-left">My Skills</h3>
+            <div class="flex flex-wrap justify-center md:justify-start">
+              <!-- tags -->
+              <span class="bg-blue-100 dark:bg-blue-900/40 text-blue-800 dark:text-blue-200 text-sm font-medium mr-2 mb-2 px-3 py-1 rounded-full">JavaScript</span>
+              <!-- <span class="bg-blue-100 dark:bg-blue-900/40 text-blue-800 dark:text-blue-200 text-sm font-medium mr-2 mb-2 px-3 py-1 rounded-full">React</span> -->
+              <!-- <span class="bg-blue-100 dark:bg-blue-900/40 text-blue-800 dark:text-blue-200 text-sm font-medium mr-2 mb-2 px-3 py-1 rounded-full">Node.js</span> -->
+              <span class="bg-blue-100 dark:bg-blue-900/40 text-blue-800 dark:text-blue-200 text-sm font-medium mr-2 mb-2 px-3 py-1 rounded-full">Python</span>
+              <!-- <span class="bg-blue-100 dark:bg-blue-900/40 text-blue-800 dark:text-blue-200 text-sm font-medium mr-2 mb-2 px-3 py-1 rounded-full">C++</span> -->
+              <span class="bg-blue-100 dark:bg-blue-900/40 text-blue-800 dark:text-blue-200 text-sm font-medium mr-2 mb-2 px-3 py-1 rounded-full">HTML & CSS</span>
+              <!-- <span class="bg-blue-100 dark:bg-blue-900/40 text-blue-800 dark:text-blue-200 text-sm font-medium mr-2 mb-2 px-3 py-1 rounded-full">Tailwind CSS</span> -->
+              <!-- <span class="bg-blue-100 dark:bg-blue-900/40 text-blue-800 dark:text-blue-200 text-sm font-medium mr-2 mb-2 px-3 py-1 rounded-full">SQL</span> -->
+              <span class="bg-blue-100 dark:bg-blue-900/40 text-blue-800 dark:text-blue-200 text-sm font-medium mr-2 mb-2 px-3 py-1 rounded-full">MongoDB</span>
+              <span class="bg-blue-100 dark:bg-blue-900/40 text-blue-800 dark:text-blue-200 text-sm font-medium mr-2 mb-2 px-3 py-1 rounded-full">Git & GitHub</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" class="py-20 bg-white dark:bg-slate-800">
+      <div class="container mx-auto px-6">
+        <div class="flex items-center justify-center gap-4 mb-8">
+          <h2 class="text-3xl font-bold text-slate-800 dark:text-white">GitHub Projects</h2>
+          <button id="add-project-btn" class="px-5 py-3 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold">Add New</button>
+        </div>
+        <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+      </div>
+    </section>
+
+    <!-- Certificates -->
+    <section id="certificates" class="py-20">
+      <div class="container mx-auto px-6">
+        <div class="flex items-center justify-center gap-4 mb-8">
+          <h2 class="text-3xl font-bold text-slate-800 dark:text-white">Certificates</h2>
+          <button id="add-certificate-btn" class="px-5 py-3 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold">Add New</button>
+        </div>
+        <div id="certificates-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-20 bg-white dark:bg-slate-800">
+      <div class="container mx-auto px-6">
+        <h2 class="text-3xl font-bold text-slate-800 dark:text-white mb-2 text-center">Get In Touch</h2>
+        <p class="max-w-2xl mx-auto mb-8 text-center text-slate-600 dark:text-slate-300">I’m currently open to new opportunities and collaborations. Feel free to reach out!</p>
+        <div class="max-w-2xl mx-auto bg-white dark:bg-slate-900 p-8 rounded-xl shadow-lg">
+          <form id="contact-form">
+            <div class="mb-6">
+              <label for="name" class="block text-sm font-semibold mb-2">Your Name</label>
+              <input type="text" id="name" name="name" class="w-full px-4 py-2 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="John Doe" required>
+            </div>
+            <div class="mb-6">
+              <label for="email" class="block text-sm font-semibold mb-2">Your Email</label>
+              <input type="email" id="email" name="email" class="w-full px-4 py-2 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="john.doe@example.com" required>
+            </div>
+            <div class="mb-6">
+              <label for="message" class="block text-sm font-semibold mb-2">Message</label>
+              <textarea id="message" name="message" rows="5" class="w-full px-4 py-2 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Your message here..." required></textarea>
+            </div>
+            <div class="text-center">
+              <button type="submit" id="submit-button" class="px-6 py-3 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold w-full md:w-auto">Send Message</button>
+            </div>
+          </form>
+          <p id="form-status" class="mt-4 text-center text-sm"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-slate-800 text-white py-6">
+    <div class="container mx-auto px-6 text-center">
+      <p>&copy; 2024 Talluri Jaswanth. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Project Modal -->
+  <div id="project-modal" class="fixed inset-0 bg-black/50 z-50 hidden">
+    <div class="bg-white dark:bg-slate-900 rounded-xl shadow-2xl p-8 w-full max-w-lg mx-auto my-16">
+      <h3 class="text-2xl font-bold mb-6">Add New Project</h3>
+      <form id="project-form">
+        <div class="mb-4">
+          <label for="project-title" class="block text-sm font-semibold mb-2">Project Title</label>
+          <input type="text" id="project-title" class="w-full px-4 py-2 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg" required>
+        </div>
+        <div class="mb-4">
+          <label for="project-desc" class="block text-sm font-semibold mb-2">Description</label>
+          <textarea id="project-desc" rows="3" class="w-full px-4 py-2 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg" required></textarea>
+        </div>
+        <div class="mb-4">
+          <label for="project-img" class="block text-sm font-semibold mb-2">Image URL (optional)</label>
+          <input type="url" id="project-img" class="w-full px-4 py-2 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg" placeholder="https://placehold.co/...">
+        </div>
+        <div class="mb-4">
+          <label for="project-tags" class="block text-sm font-semibold mb-2">Tags (comma-separated)</label>
+          <input type="text" id="project-tags" class="w-full px-4 py-2 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg" placeholder="React, Node.js, ..." required>
+        </div>
+        <div class="mb-4">
+          <label for="project-link" class="block text-sm font-semibold mb-2">Link (GitHub/Website)</label>
+          <input type="url" id="project-link" class="w-full px-4 py-2 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg" required>
+        </div>
+        <div class="flex justify-end gap-4 mt-6">
+          <button type="button" id="cancel-project" class="px-5 py-2 rounded-lg bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-slate-100 hover:opacity-90">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold">Save Project</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Certificate Modal -->
+  <div id="certificate-modal" class="fixed inset-0 bg-black/50 z-50 hidden">
+    <div class="bg-white dark:bg-slate-900 rounded-xl shadow-2xl p-8 w-full max-w-lg mx-auto my-16">
+      <h3 class="text-2xl font-bold mb-6">Add New Certificate</h3>
+      <form id="certificate-form">
+        <div class="mb-4">
+          <label for="cert-title" class="block text-sm font-semibold mb-2">Certificate Title</label>
+          <input type="text" id="cert-title" class="w-full px-4 py-2 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg" required>
+        </div>
+        <div class="mb-4">
+          <label for="cert-issuer" class="block text-sm font-semibold mb-2">Issued by</label>
+          <input type="text" id="cert-issuer" class="w-full px-4 py-2 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg" required>
+        </div>
+        <div class="mb-4">
+          <label for="cert-date" class="block text-sm font-semibold mb-2">Date</label>
+          <input type="text" id="cert-date" class="w-full px-4 py-2 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg" placeholder="e.g., Aug 2024" required>
+        </div>
+        <div class="mb-4">
+          <label for="cert-link" class="block text-sm font-semibold mb-2">Certificate Link (LinkedIn/Credly)</label>
+          <input type="url" id="cert-link" class="w-full px-4 py-2 bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-lg" required>
+        </div>
+        <div class="flex justify-end gap-4 mt-6">
+          <button type="button" id="cancel-certificate" class="px-5 py-2 rounded-lg bg-slate-200 dark:bg-slate-700 text-slate-800 dark:text-slate-100 hover:opacity-90">Cancel</button>
+          <button type="submit" class="px-5 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold">Save Certificate</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // ---------- Config ----------
+    const API_BASE = 'http://localhost:3000/api';
+
+    // ---------- Elements ----------
+    const projectsGrid = document.getElementById('projects-grid');
+    const certificatesGrid = document.getElementById('certificates-grid');
+
+    const projectModal = document.getElementById('project-modal');
+    const certificateModal = document.getElementById('certificate-modal');
+    const addProjectBtn = document.getElementById('add-project-btn');
+    const addCertificateBtn = document.getElementById('add-certificate-btn');
+    const cancelProjectBtn = document.getElementById('cancel-project');
+    const cancelCertificateBtn = document.getElementById('cancel-certificate');
+
+    const mobileMenuButton = document.getElementById('mobile-menu-button');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    // // Theme toggle
+    // const themeToggle = document.getElementById('theme-toggle');
+    // themeToggle.addEventListener('click', () => {
+    //   const root = document.documentElement;
+    //   const isDark = root.classList.toggle('dark');
+    //   localStorage.setItem('theme', isDark ? 'dark' : 'light');
+    // });
+
+
+    // Theme toggle
+    const themeToggle = document.getElementById('theme-toggle');
+    const ThemeText = document.getElementById('Theme-text');
+    const root = document.documentElement;
+
+    // Set initial state of the switch
+    themeToggle.checked = root.classList.contains('dark');
+    ThemeText.textContent = 'Light Mode';
+
+    themeToggle.addEventListener('change', () => {
+      const isDark = themeToggle.checked;
+      root.classList.toggle('dark', isDark);
+      localStorage.setItem('theme', isDark ? 'dark' : 'light');
+      ThemeText.textContent = isDark ? 'Dark Mode' : 'Light Mode';
+
+    });
+
+    // ---------- Modal open/close ----------
+    addProjectBtn.addEventListener('click', () => projectModal.classList.remove('hidden'));
+    addCertificateBtn.addEventListener('click', () => certificateModal.classList.remove('hidden'));
+    cancelProjectBtn.addEventListener('click', () => projectModal.classList.add('hidden'));
+    cancelCertificateBtn.addEventListener('click', () => certificateModal.classList.add('hidden'));
+    window.addEventListener('click', (e) => {
+      if (e.target === projectModal) projectModal.classList.add('hidden');
+      if (e.target === certificateModal) certificateModal.classList.add('hidden');
+    });
+
+    // ---------- Mobile menu ----------
+    mobileMenuButton.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    document.querySelectorAll('#mobile-menu a').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // ---------- Renderers ----------
+
+
+
+
+    function renderProjects(data) {
+      projectsGrid.innerHTML = '';
+      data.forEach(p => {
+        const tags = (p.tags || []).map(t => `
+          <span class="bg-blue-100 dark:bg-blue-900/40 text-blue-800 dark:text-blue-200 text-sm font-medium mr-2 mb-2 px-3 py-1 rounded-full">${t}</span>
+        `).join('');
+
+        projectsGrid.insertAdjacentHTML('beforeend', `
+          <div class="bg-white dark:bg-slate-900 rounded-xl shadow-lg overflow-hidden transform hover:-translate-y-1 transition flex flex-col">
+
+            ${p.img ? `<img src="${p.img}" alt="${p.title} Screenshot" class="w-full h-48 object-">` : ''}
+
+            <div class="p-6 flex flex-col flex-1"> 
+              <div>
+                <h3 class="text-xl font-bold text-slate-800 dark:text-white mb-2">${p.title}</h3>
+                <p class="mb-4">${p.description}</p>
+                <div class="mb-4 flex flex-wrap">${tags}</div>
+              </div>
+
+              <div class="mt-auto grid grid-cols-2 gap-3">
+                <a href="${p.link}" target="_blank" rel="noopener noreferrer" 
+                   class="px-4 py-2 rounded-lg bg-slate-800 dark:bg-slate-200 text-white dark:text-slate-900 text-center font-semibold hover:opacity-90">
+                   Visit Project
+                </a>
+                <button data-id="${p._id}" 
+                  class="delete-project px-4 py-2 rounded-lg bg-red-600 hover:bg-red-700 text-white font-semibold">
+                  Delete
+                </button>
+              </div>
+            </div>
+          </div>
+        `);
+      });
+
+      // attach delete handlers
+      document.querySelectorAll('.delete-project').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const id = btn.getAttribute('data-id');
+          if (!confirm('Delete this project?')) return;
+          await fetch(`${API_BASE}/projects/${id}`, { method: 'DELETE' });
+          await fetchAndRender(); // refresh
+        });
+      });
+    }
+
+
+
+
+
+
+    // function renderProjects(data) {
+    //   projectsGrid.innerHTML = '';
+    //   data.forEach(p => {
+    //     const tags = (p.tags || []).map(t => `
+    //       <span class="bg-blue-100 dark:bg-blue-900/40 text-blue-800 dark:text-blue-200 text-sm font-medium mr-2 mb-2 px-3 py-1 rounded-full">${t}</span>
+    //     `).join('');
+    //     projectsGrid.insertAdjacentHTML('beforeend', `
+    //       <div class="bg-white dark:bg-slate-900 rounded-xl shadow-lg overflow-hidden transform hover:-translate-y-1 transition">
+    //         ${p.img ? `<img src="${p.img}" alt="${p.title} Screenshot" class="w-full h-48 object-cover">` : ''}
+    //         <div class="p-6 flex flex-col h-full">
+    //           <div>
+    //             <h3 class="text-xl font-bold text-slate-800 dark:text-white mb-2">${p.title}</h3>
+    //             <p class="mb-4">${p.description}</p>
+    //             <div class="mb-4 flex flex-wrap">${tags}</div>
+    //           </div>
+    //           <div class="mt-auto grid grid-cols-2 gap-3">
+    //             <a href="${p.link}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-slate-800 dark:bg-slate-200 text-white dark:text-slate-900 text-center font-semibold hover:opacity-90">Visit Project</a>
+    //             <button data-id="${p._id}" class="delete-project px-4 py-2 rounded-lg bg-red-600 hover:bg-red-700 text-white font-semibold">Delete</button>
+    //           </div>
+    //         </div>
+    //       </div>
+    //     `);
+    //   });
+
+    //   // attach delete handlers
+    //   document.querySelectorAll('.delete-project').forEach(btn => {
+    //     btn.addEventListener('click', async () => {
+    //       const id = btn.getAttribute('data-id');
+    //       if (!confirm('Delete this project?')) return;
+    //       await fetch(`${API_BASE}/projects/${id}`, { method: 'DELETE' });
+    //       await fetchAndRender(); // refresh
+    //     });
+    //   });
+    // }
+
+    function renderCertificates(data) {
+      certificatesGrid.innerHTML = '';
+      data.forEach(c => {
+        certificatesGrid.insertAdjacentHTML('beforeend', `
+          <div class="bg-white dark:bg-slate-900 rounded-xl shadow-lg overflow-hidden transform hover:-translate-y-1 transition">
+            <div class="p-6 flex flex-col h-full">
+              <div class="flex items-center mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-10 h-10 text-blue-500" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+                <h3 class="text-lg font-bold text-slate-800 dark:text-white ml-3">${c.title}</h3>
+              </div>
+              <p class="mb-1">Issued by: <span class="font-semibold">${c.issuer}</span></p>
+              <p class="text-sm text-slate-500 dark:text-slate-400 mb-4">Date: ${c.date}</p>
+              <div class="mt-auto grid grid-cols-2 gap-3">
+                <a href="${c.link}" target="_blank" rel="noopener noreferrer" class="px-4 py-2 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold text-center">View Certificate</a>
+                <button data-id="${c._id}" class="delete-certificate px-4 py-2 rounded-lg bg-red-600 hover:bg-red-700 text-white font-semibold">Delete</button>
+              </div>
+            </div>
+          </div>
+        `);
+      });
+
+      document.querySelectorAll('.delete-certificate').forEach(btn => {
+        btn.addEventListener('click', async () => {
+          const id = btn.getAttribute('data-id');
+          if (!confirm('Delete this certificate?')) return;
+          await fetch(`${API_BASE}/certificates/${id}`, { method: 'DELETE' });
+          await fetchAndRender(); // refresh
+        });
+      });
+    }
+
+    // ---------- Fetch + Render ----------
+    async function fetchAndRender() {
+      const [projRes, certRes] = await Promise.all([
+        fetch(`${API_BASE}/projects`),
+        fetch(`${API_BASE}/certificates`)
+      ]);
+      const [projects, certificates] = await Promise.all([projRes.json(), certRes.json()]);
+      renderProjects(projects);
+      renderCertificates(certificates);
+    }
+
+    // ---------- Form submits (POST to MongoDB) ----------
+    const projectForm = document.getElementById('project-form');
+    projectForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const payload = {
+        title: document.getElementById('project-title').value.trim(),
+        description: document.getElementById('project-desc').value.trim(),
+        img: document.getElementById('project-img').value.trim(),
+        tags: document.getElementById('project-tags').value.split(',').map(t => t.trim()).filter(Boolean),
+        link: document.getElementById('project-link').value.trim()
+      };
+      const res = await fetch(`${API_BASE}/projects`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      if (res.ok) {
+        projectForm.reset();
+        projectModal.classList.add('hidden');
+        await fetchAndRender();
+      } else {
+        const data = await res.json().catch(() => ({}));
+        alert(data.msg || 'Error saving project');
+      }
+    });
+
+    const certificateForm = document.getElementById('certificate-form');
+    certificateForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const payload = {
+        title: document.getElementById('cert-title').value.trim(),
+        issuer: document.getElementById('cert-issuer').value.trim(),
+        date: document.getElementById('cert-date').value.trim(),
+        link: document.getElementById('cert-link').value.trim(),
+      };
+      const res = await fetch(`${API_BASE}/certificates`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      if (res.ok) {
+        certificateForm.reset();
+        certificateModal.classList.add('hidden');
+        await fetchAndRender();
+      } else {
+        const data = await res.json().catch(() => ({}));
+        alert(data.msg || 'Error saving certificate');
+      }
+    });
+
+    // ---------- Contact form (unchanged, but cleaned) ----------
+    const contactForm = document.getElementById('contact-form');
+    const submitButton = document.getElementById('submit-button');
+    const formStatus = document.getElementById('form-status');
+    contactForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      submitButton.disabled = true;
+      submitButton.textContent = 'Sending...';
+      submitButton.classList.add('opacity-50', 'cursor-not-allowed');
+      formStatus.textContent = '';
+
+      const name = contactForm.name.value.trim();
+      const email = contactForm.email.value.trim();
+      const message = contactForm.message.value.trim();
+      try {
+        const response = await fetch(`${API_BASE}/contact`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, email, message }),
+        });
+        const result = await response.json();
+        if (response.ok) {
+          formStatus.textContent = 'Thank you! Your message has been sent successfully.';
+          formStatus.className = 'mt-4 text-center text-sm text-green-600';
+          contactForm.reset();
+        } else {
+          formStatus.textContent = result.msg || 'An error occurred. Please try again.';
+          formStatus.className = 'mt-4 text-center text-sm text-red-600';
+        }
+      } catch (error) {
+        console.error('Error submitting form:', error);
+        formStatus.textContent = 'Could not connect to the server. Please try again later.';
+        formStatus.className = 'mt-4 text-center text-sm text-red-600';
+      } finally {
+        submitButton.disabled = false;
+        submitButton.textContent = 'Send Message';
+        submitButton.classList.remove('opacity-50', 'cursor-not-allowed');
+      }
+    });
+
+    // ---------- Initial load ----------
+    document.addEventListener('DOMContentLoaded', fetchAndRender);
+  </script>
+</body>
+</html>

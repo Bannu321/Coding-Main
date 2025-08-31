@@ -1,0 +1,93 @@
+.mtk1 {
+    color: #23b4e9;
+    font-weight: 700;
+    background-image: linear-gradient(45deg, #23b4e9, #237);
+    -webkit-text-fill-color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+    font-weight: 700;
+}
+
+/* .mtk9 {
+    color: #ff0077;
+    font-weight: 700;
+}
+*/
+
+.mtk13 {
+    color: #60a0ab;
+    font-weight: 600;
+}
+
+/* .mtk15 {
+    color: #eeff00;
+    border-bottom: 3.6px dashed;
+} */
+
+.mtk15 {
+    color: #eeff00d9;
+    border-bottom: 3.6px dashed #eeff00;
+}
+
+.mtk9 {
+    color: #d2317c;
+    font-weight: 700;
+}
+
+/* .mtk16 {
+    color: #53ed8e;
+    font-weight: 600;
+} */
+ 
+.mtk16 {
+    color: #53ed8e;
+    background-image: linear-gradient(25deg, #11998a, #53ed8f);
+    -webkit-text-fill-color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+    font-weight: 700;
+}
+
+/* .mtk12 {
+    color: #ffe706;
+} */
+
+/* .mtk12 {
+    color: #23b4e9;
+} */
+
+
+.mtk12 {
+    color: #23b4e9;
+    background-image: linear-gradient(25deg, #23b4e9, #237);
+    -webkit-text-fill-color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+    font-weight: 700;
+}
+
+
+.mtk7 {
+    color: #ff0062de;
+}
+
+.mtk8 {
+    color: #ff006acc;
+}
+
+.monaco-workbench .part.editor>.content .editor-group-container>.title .tabs-container>.tab.active.tab-border-top:not(:focus)>.tab-border-top-container, .monaco-workbench .part.editor>.content .editor-group-container>.title .tabs-container>.tab.selected.tab-border-top:not(:focus)>.tab-border-top-container {
+    background-color: var(--tab-border-top-color);
+    height: 5px;
+    top: 0;
+    z-index: 6;
+    background-image: linear-gradient(to right, #11998f, #cc00ffe0, #028ffc, #11998f);
+}
+
+.mk10{
+    color: #00ffff;
+    background-image: linear-gradient(45deg, #f09f, #2394e9);
+    -webkit-text-fill-color: transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+    font-weight: 700;
+}

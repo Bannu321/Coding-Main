@@ -1,0 +1,30 @@
+.mtk1 {
+    color: #23b4e9;
+    font-weight: 700;
+}
+
+/* .mtk9 {
+    color: #ff0077;
+    font-weight: 700;
+}
+*/
+
+.mtk13 {
+    color: #60a0ab;
+    font-weight: 600;
+}
+
+.mtk15 {
+    color: #eeff00;
+    border-bottom: 3.6px dashed;
+}
+
+.mtk9 {
+    color: #d2317c;
+    font-weight: 700;
+}
+
+.mtk16 {
+    color: #53ed8e;
+    font-weight: 600;
+}
